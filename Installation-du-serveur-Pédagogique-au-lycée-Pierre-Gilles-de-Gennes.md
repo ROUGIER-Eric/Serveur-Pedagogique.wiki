@@ -103,6 +103,7 @@ WantedBy=multi-user.target
 Vous devez forcer l'acceptation du certificat à la première connexion.
 
 ### Installation de Latex exporter des documents en pdf
+
 ```
 # apt install pandoc
 # apt-get install --no-install-recommends texlive
@@ -127,9 +128,12 @@ pip install metakernel
 ```
 
 ## Installation de la structure générale du serveur
+
 Les comptes utilisateurs seront créés automatiquement à partir d'un fichier csv extrait de la base IACA du réseau pédagogique. Ce fichier a la forme suivante :
+
 ```
-NOM Prénoms,identifiant IACA,Prénom,NOM,Niveau Code```
+NOM Prénoms,identifiant IACA,Prénom,NOM,Niveau Code
+```
 
 ```
 # -*- coding: UTF-8 -*-
