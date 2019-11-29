@@ -64,6 +64,9 @@ c.JupyterHub.ssl_cert = '/home/ubuntu/mycert.pem'
 c.JupyterHub.ssl_key = '/home/ubuntu/mykey.key'
 c.JupyterHub.cookie_secret_file = '/home/ubuntu/jupyterhub_cookie_secret'
 c.ConfigurableHTTPProxy.command = ['/usr/local/bin/configurable-http-proxy']
+c.JupyterHub.port = 443
+c.JupyterHub.base_url = '/jupyter'
+
 ```
 
 ## Lancer JupyterHub comme service du système
@@ -95,6 +98,30 @@ WantedBy=multi-user.target
 
 `# systemctl enable jupyterhub.service`
 
-5. Le serveur est maintenant accessible ici : [https://54.38.180.246:8000](https://54.38.180.246:8000)
+5. Le serveur est maintenant accessible ici : [https://54.38.180.246/jupyter/](https://54.38.180.246/jupyter/)
 
 Vous devez forcer l'acceptation du certificat à la première connexion.
+
+### Installation de Latex exporter des documents en pdf
+```
+# apt install pandoc
+# apt-get install --no-install-recommends texlive
+#  apt-get install xzdec
+# apt-get install --no-install-recommends texlive-latex-extra
+# apt-get install --no-install-recommends texlive-xetex
+# apt-get install --no-install-recommends texlive-generic-recommended
+```
+
+### Installation des bibliothèques supplémentaires pour Python
+
+Pour partager des documents avec les utilisateurs JupyterHub
+
+```
+pip install nbgitpuller
+```
+
+Pour intégrer, entre autres, Python Tutor à un NoteBook Jupyter :
+
+```
+pip install metakernel
+```
