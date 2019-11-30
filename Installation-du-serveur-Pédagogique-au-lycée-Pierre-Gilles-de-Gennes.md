@@ -12,6 +12,9 @@ L'adresse IP est la suivante : 54.38.180.246
 
 `sh Anaconda3-2019.10-Linux-x86_64.sh -u`
 
+## Pour la gestion des certificats, voir ici :
+
+[https://services.renater.fr/tcs/faq/tcs_serveurs/demande](https://services.renater.fr/tcs/faq/tcs_serveurs/demande)
 3. **Attention :** après cette installation j'ai remarqué que le fichier `/etc/ld.so.conf.d/libc.conf` était modifié. Il faut absolument le remettre dans son état par défaut :
 
 `# nano /etc/ld.so.conf.d/libc.conf`
