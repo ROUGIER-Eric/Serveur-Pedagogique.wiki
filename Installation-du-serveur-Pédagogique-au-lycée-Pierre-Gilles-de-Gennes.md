@@ -328,3 +328,7 @@ case "$1" in
                 ;;
 esac
 ```
+
+## Pour la gestion des certificats :
+
+[https://services.renater.fr/tcs/faq/tcs_serveurs/demande](https://services.renater.fr/tcs/faq/tcs_serveurs/demande)
