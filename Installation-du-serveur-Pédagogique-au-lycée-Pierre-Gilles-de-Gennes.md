@@ -115,6 +115,11 @@ Vous devez forcer l'acceptation du certificat à la première connexion.
 # apt-get install --no-install-recommends texlive-xetex
 # apt-get install --no-install-recommends texlive-generic-recommended
 ```
+### Quelques paquets supplémentaires
+
+```
+apt-get install -yq --no-install-recommends libffi-dev libgmp-dev zlib1g-dev
+```
 
 ### Installation des bibliothèques supplémentaires pour Python
 
@@ -128,6 +133,52 @@ Pour intégrer, entre autres, Python Tutor à un NoteBook Jupyter :
 
 ```
 pip install metakernel
+```
+
+## Installation de nbgrader : évaluation et correction automatique de classeurs
+
+Voici la méthode décrite par Olivier LECLUSE ici : [https://lecluseo.scenari-community.org/jupyter_web/co/g_nbgrader.html](https://lecluseo.scenari-community.org/jupyter_web/co/g_nbgrader.html)
+
+nbgrader nécessite la version 1.2.x de SQLAlchemy. Il ne fonctionnera pas avec la version 1.3 ou ultérieure. Il faut donc commencer par installer cette version particulière :
+
+```
+pip install SQLAlchemy==1.2.19
+```
+
+On installe ensuite nbgrader de manière tout à fait classique :
+
+```
+pip install nbgrader
+```
+
+On active enfin l'extension dans Jupyter :
+
+```
+/usr/local/bin/jupyter nbextension install --sys-prefix --py nbgrader --overwrite
+/usr/local/bin/jupyter nbextension enable --sys-prefix --py nbgrader
+/usr/local/bin/jupyter serverextension enable --sys-prefix --py nbgrader
+```
+
+Créez le dossier d'échange
+
+```
+mkdir -p /srv/nbgrader/exchange
+chmod ugo+rw /srv/nbgrader/exchange
+```
+
+Créer le fichier de configuration `nbgrader_config.py` dans le dossier `.jupyter` de votre espace personnel (ou autre dossier dans le path de jupyter) avec le contenu suivant.
+
+```
+c = get_config()
+c.Exchange.course_id = "cours_MON_LOGIN"
+c.Exchange.root = '/home/MON_LOGIN'
+c.IncludeHeaderFooter.header = "source/header.ipynb"
+```
+
+Et d'autres :
+
+```
+
 ```
 
 ## Installation de la structure générale du serveur
