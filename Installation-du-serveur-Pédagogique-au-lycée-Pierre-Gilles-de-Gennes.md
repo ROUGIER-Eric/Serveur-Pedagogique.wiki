@@ -178,7 +178,8 @@ c.IncludeHeaderFooter.header = "source/header.ipynb"
 Et d'autres :
 
 ```
-
+pip install mobilechelonian nbconvert matplotlib folium geopy ipython-sql pillow nbautoeval jupyterlab-server jupyter_contrib_nbextensions
+/usr/local/bin/jupyter contrib nbextension install --sys-prefix
 ```
 
 ## Installation de la structure générale du serveur
