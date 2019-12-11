@@ -218,13 +218,72 @@ a2enmod userdir
 systemctl restart apache2
 ```
 
-On installe également le serveur Proftpd :
+### On installe également le serveur Proftpd :
 
 ```
 apt install proftpd-basic
 ```
 
-Pour administer MySQL :
+### On active le module ssl :
+
+Aller dans le dossier de configuration proftpd
+
+```
+cd /etc/proftpd/
+```
+
+Créer le dossier ssl
+
+```
+sudo mkdir ssl
+```
+
+Se déplacer dans
+
+```
+cd ssl/
+```
+
+Générer le certificat ssl
+
+```
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:1024 -out proftpd-rsa.pem -keyout proftpd-key.pem
+```
+
+Protéger la clé
+
+```
+sudo chmod 440 proftpd-key.pem
+```
+
+On édite le fichier `/etc/proftpd/proftpd.conf` pour décommenter la ligne :
+
+```
+#
+# This is used for FTPS connections
+#
+Include /etc/proftpd/tls.conf
+```
+
+On édite le fichier `/etc/proftpd/tls.conf` afin d'avoir les lignes suivantes actives :
+
+```
+<IfModule mod_tls.c>
+TLSEngine                               on
+TLSRSACertificateFile                   /etc/proftpd/ssl/proftpd-rsa.pem
+TLSRSACertificateKeyFile                /etc/proftpd/ssl/proftpd-key.pem
+TLSRequired                             on
+</IfModule>
+```
+
+On redémarre le service :
+
+```
+service proftpd restart
+``` 
+
+
+### Pour administer MySQL :
 
 ```
 apt install phpmyadmin
