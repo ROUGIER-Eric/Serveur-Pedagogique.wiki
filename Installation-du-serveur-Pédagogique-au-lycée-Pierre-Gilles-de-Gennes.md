@@ -182,6 +182,53 @@ pip install mobilechelonian nbconvert matplotlib folium geopy ipython-sql pillow
 /usr/local/bin/jupyter contrib nbextension install --sys-prefix
 ```
 
+## Installation de Apache, MySql et Proftpd
+On commence par l'installation du serveur LAMP :
+```
+apt install apache2 php libapache2-mod-php mysql-server php-mysql
+```
+
+La pile LAMP est alors installée. Cependant la plupart des scripts PHP (CMS, forums, applications web en tout genre) utilisent des modules de PHP pour bénéficier de certaines fonctionnalités.
+
+Voici comment installer les modules les plus courants : 
+
+```
+apt install php-curl php-gd php-intl php-json php-mbstring php-xml php-zip
+```
+
+Pour permettre à chaque utilisateur d'avoir son espace peronnel, on édite le fichier `/etc/apache2/mods-enabled/php7.2.conf` et on commente les lignes commençant par ## :
+
+```
+# Running PHP scripts in user directories is disabled by default
+# 
+# To re-enable PHP in user directories comment the following lines
+# (from <IfModule ...> to </IfModule>.) Do NOT set it to On as it
+# prevents .htaccess files from disabling it.
+##<IfModule mod_userdir.c>
+##    <Directory /home/*/public_html>
+##        php_admin_flag engine Off
+##    </Directory>
+##</IfModule>
+```
+
+On active le module `userdir`, puis on redémarre le serveur Apache :
+
+```
+a2enmod userdir
+systemctl restart apache2
+```
+
+On installe également le serveur Proftpd :
+
+```
+apt install proftpd-basic
+```
+
+Pour administer MySQL :
+
+```
+apt install phpmyadmin
+```
 ## Installation de la structure générale du serveur
 
 Les comptes utilisateurs seront créés automatiquement à partir d'un fichier csv extrait de la base IACA du réseau pédagogique. Ce fichier a la forme suivante :
