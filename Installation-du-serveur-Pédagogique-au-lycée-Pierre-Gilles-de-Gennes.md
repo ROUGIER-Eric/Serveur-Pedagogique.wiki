@@ -309,7 +309,7 @@ import os
 import csv
 
 # Administrateur Jupyter Hub
-ADMIN = "callisto"
+ADMIN = "ubuntu"
 
 
 print("1 Installation des modules nécessaires pour Jupyter-Hub.")
@@ -449,6 +449,83 @@ if rep == "6":
        r = input("Un autre ? (O/n) ")
 
 os.system("service jupyterhub restart")
+```
+
+## Montages automatiques des dossiers `partages` :
+Un fichier de mémorisation des dossiers à monter est créé `/etc/montage-bind`. Il contient le dossier à monter ainsi que le nom de l'utilisateur. Voici un exemple de son contenu :
+
+```
+/var/eleves;eric
+/var/eleves;paul
+/var/eleves;daniel
+/var/eleves/1NSI;eleve1
+/var/eleves/SNT;eleve2
+```
+
+Ce fichier est utilisé par un script `/usr/local/bin/montage-partages.sh` :
+
+```
+#!/bin/bash
+
+# Montage du dossier de partages
+
+FICHIER='/etc/partages/partages-bind'
+
+for ligne in `cat $FICHIER`
+do
+CHEMIN=`echo $ligne | awk -F";" '{ print $1 }'`
+LOGIN=`echo $ligne | awk -F";" '{ print $2 }'`
+
+echo $CHEMIN
+echo $LOGIN
+
+mount --bind $CHEMIN /home/$LOGIN/partages
+done
+```
+
+Pour lancer automatiquement le script au démarage du système on crée le fichier `/etc/init.d/montage-partages` :
+
+```
+#!/bin/sh -e
+#
+### BEGIN INIT INFO
+# Provides:          montage-partages
+# Required-Start:    $all
+# Required-Stop:
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Montage des dossiers partagés par les élèves et profs
+### END INIT INFO
+
+DAEMON="/opt/montage-partages.sh" #ligne de commande du programme, attention à l'extension .py.
+DAEMONUSER="root" #utilisateur du programme
+daemon_NAME="montage-partages" #Nom du programme (doit être identique à l'exécutable).
+#Attention le script est un script bash, le script ne portera donc pas l'extension .py mais .sh.
+
+PATH="/sbin:/bin:/usr/sbin:/usr/bin" #Ne pas toucher
+
+test -x $DAEMON || exit 0
+
+. /lib/lsb/init-functions
+
+d_start () {
+        log_daemon_msg "Starting system $daemon_NAME Daemon"
+	start-stop-daemon --background --name $daemon_NAME --start --quiet --chuid $DAEMONUSER --exec $DAEMON
+        log_end_msg $?
+}
+
+
+case "$1" in
+
+        start)
+                d_${1}
+                ;;
+        *)
+                echo "Usage: /etc/init.d/$daemon_NAME {start}"
+                exit 1
+                ;;
+esac
+exit 0
 ```
 
 ```
