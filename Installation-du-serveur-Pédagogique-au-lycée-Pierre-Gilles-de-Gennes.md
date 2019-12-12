@@ -135,6 +135,12 @@ Pour intégrer, entre autres, Python Tutor à un NoteBook Jupyter :
 pip install metakernel
 ```
 
+Pour le calcul formel :
+
+```
+pip3 install sympy
+```
+
 ## Installation de nbgrader : évaluation et correction automatique de classeurs
 
 Voici la méthode décrite par Olivier LECLUSE ici : [https://lecluseo.scenari-community.org/jupyter_web/co/g_nbgrader.html](https://lecluseo.scenari-community.org/jupyter_web/co/g_nbgrader.html)
