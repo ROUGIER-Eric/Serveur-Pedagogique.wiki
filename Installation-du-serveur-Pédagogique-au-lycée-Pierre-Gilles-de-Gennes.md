@@ -67,8 +67,8 @@ c.JupyterHub.ssl_cert = '/home/ubuntu/mycert.pem'
 c.JupyterHub.ssl_key = '/home/ubuntu/mykey.key'
 c.JupyterHub.cookie_secret_file = '/home/ubuntu/jupyterhub_cookie_secret'
 c.ConfigurableHTTPProxy.command = ['/usr/local/bin/configurable-http-proxy']
-c.JupyterHub.port = 443
-c.JupyterHub.base_url = '/jupyter'
+c.JupyterHub.port = 8080
+#c.JupyterHub.base_url = '/jupyter'
 
 ```
 
@@ -222,6 +222,40 @@ On active le module `userdir`, puis on redémarre le serveur Apache :
 ```
 a2enmod userdir
 systemctl restart apache2
+```
+
+### Apache sécurisé sur le port 443 :
+Le module mod_ssl est disponible dans le paquet apache2-common. Exécutez la commande suivante à l'invite du terminal pour activer le module mod_ssl :
+
+```
+a2enmod ssl
+```
+
+Pour configurer Apache2 pour HTTPS, saisissez les informations suivantes :
+
+```
+a2ensite default-ssl
+```
+
+Pour rediriger `http` vert `https`, il faut avoir le `mod_rewrite` activé :
+
+```
+a2enmod rewrite
+systemctl restart apache2
+```
+
+On ajoute la ligne suivante dans entre les balises `<VirtualHost *:80>` et `</VirtualHost>` du fichier  
+`/etc/apache2/sites-enabled/000-default.conf` :
+
+```
+Redirect permanent / https://54.38.180.246/
+```
+
+
+On redémarre le service :
+
+```
+service apache2 restart
 ```
 
 ### On installe également le serveur Proftpd :
