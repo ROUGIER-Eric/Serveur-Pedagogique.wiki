@@ -12,9 +12,6 @@ L'adresse IP est la suivante : 54.38.180.246
 
 `sh Anaconda3-2019.10-Linux-x86_64.sh -u`
 
-## Pour la gestion des certificats, voir ici :
-
-[https://services.renater.fr/tcs/faq/tcs_serveurs/demande](https://services.renater.fr/tcs/faq/tcs_serveurs/demande)
 3. **Attention :** après cette installation j'ai remarqué que le fichier `/etc/ld.so.conf.d/libc.conf` était modifié. Il faut absolument le remettre dans son état par défaut :
 
 `# nano /etc/ld.so.conf.d/libc.conf`
@@ -324,9 +321,22 @@ service proftpd restart
 
 
 ### Pour administer MySQL :
-
+La version de `phpmyadmin` d'Ubuntu a un petit bug, on installe manuellement la dernière version du logiciel, après avoir installé le paquet de la distribution :
 ```
 apt install phpmyadmin
+mv /usr/share/phpmyadmin/ /usr/share/phpmyadmin.bak
+mkdir /usr/share/phpmyadmin/
+cd /usr/share/phpmyadmin/
+wget https://files.phpmyadmin.net/phpMyAdmin/4.9.4/phpMyAdmin-4.9.4-all-languages.tar.gz
+tar xzf phpMyAdmin-4.9.4-all-languages.tar.gz
+mv phpMyAdmin-4.9.4-all-languages/* /usr/share/phpmyadmin
+rm /usr/share/phpmyadmin/phpMyAdmin-4.9.4-all-languages.tar.gz
+rm -rf /usr/share/phpmyadmin/phpMyAdmin-4.9.4-all-languages
+```
+On édite le fichier `/usr/share/phpmyadmin/libraries/vendor_config.php` en modifiant ces lignes :
+```
+define('TEMP_DIR', '/var/lib/phpmyadmin/tmp/');
+define('CONFIG_DIR', '/etc/phpmyadmin/');
 ```
 ## Installation de la structure générale du serveur
 
