@@ -527,91 +527,25 @@ mount --bind $CHEMIN /home/$LOGIN/partages
 done
 ```
 
-Pour lancer automatiquement le script au démarage du système on crée le fichier `/etc/init.d/montage-partages` :
+Pour lancer automatiquement le script au démarage du système on crée le fichier `/etc/lib/systemd/system/montage-partages.service` :
 
 ```
-#!/bin/sh -e
-#
-### BEGIN INIT INFO
-# Provides:          montage-partages
-# Required-Start:    $all
-# Required-Stop:
-# Default-Start:     2 3 4 5
-# Default-Stop:      0 1 6
-# Short-Description: Montage des dossiers partagés par les élèves et profs
-### END INIT INFO
+[Unit]
+Description=Monte les répertoires partagés pour les utilisateurs
 
-DAEMON="/opt/montage-partages.sh" #ligne de commande du programme, attention à l'extension .py.
-DAEMONUSER="root" #utilisateur du programme
-daemon_NAME="montage-partages" #Nom du programme (doit être identique à l'exécutable).
-#Attention le script est un script bash, le script ne portera donc pas l'extension .py mais .sh.
-
-PATH="/sbin:/bin:/usr/sbin:/usr/bin" #Ne pas toucher
-
-test -x $DAEMON || exit 0
-
-. /lib/lsb/init-functions
-
-d_start () {
-        log_daemon_msg "Starting system $daemon_NAME Daemon"
-	start-stop-daemon --background --name $daemon_NAME --start --quiet --chuid $DAEMONUSER --exec $DAEMON
-        log_end_msg $?
-}
+[Service]
+User=root
+ExecStart=/usr/local/bin/montage-partages.sh
 
 
-case "$1" in
-
-        start)
-                d_${1}
-                ;;
-        *)
-                echo "Usage: /etc/init.d/$daemon_NAME {start}"
-                exit 1
-                ;;
-esac
-exit 0
+[Install]
+WantedBy=multi-user.target
 ```
 
+Puis on execute la commande suivante pour que le service soit lancé au démarrage de la machine :
+
 ```
-#!/bin/sh -e
-#
-### BEGIN INIT INFO
-# Provides:          montage-partages
-# Required-Start:    $all
-# Required-Stop:
-# Default-Start:     2 3 4 5
-# Default-Stop:      0 1 6
-# Short-Description: Montage des dossiers partag�s par les �l�ves et profs
-### END INIT INFO
-
-DAEMON="/opt/montage-partages.sh" #ligne de commande du programme, attention � l'extension .py.
-DAEMONUSER="root" #utilisateur du programme
-daemon_NAME="montage-partages" #Nom du programme (doit �tre identique � l'ex�cutable).
-#Attention le script est un script bash, le script ne portera donc pas l'extension .py mais .sh.
-
-PATH="/sbin:/bin:/usr/sbin:/usr/bin" #Ne pas toucher
-
-test -x $DAEMON || exit 0
-
-. /lib/lsb/init-functions
-
-d_start () {
-        log_daemon_msg "Starting system $daemon_NAME Daemon"
-        start-stop-daemon --background --name $daemon_NAME --start --quiet --chuid $DAEMONUSER --exec $DAEMON
-        log_end_msg $?
-}
-
-
-case "$1" in
-
-        start)
-                d_${1}
-                ;;
-        *)
-                echo "Usage: /etc/init.d/$daemon_NAME {start}"
-                exit 1
-                ;;
-esac
+systemctl enable montage-partages.service
 ```
 
 ## Pour la gestion des certificats :
