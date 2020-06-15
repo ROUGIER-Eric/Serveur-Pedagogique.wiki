@@ -496,14 +496,14 @@ os.system("service jupyterhub restart")
 ```
 
 ## Montages automatiques des dossiers `partages` :
-Un fichier de mémorisation des dossiers à monter est créé `/etc/montage-bind`. Il contient le dossier à monter ainsi que le nom de l'utilisateur. Voici un exemple de son contenu :
+Un fichier de mémorisation des dossiers à monter est créé `/etc/montages/fichier-bind`. Il contient le dossier à monter, le nom du lien ainsi que le nom de l'utilisateur. Voici un exemple de son contenu :
 
 ```
-/var/eleves;eric
-/var/eleves;paul
-/var/eleves;daniel
-/var/eleves/1NSI;eleve1
-/var/eleves/SNT;eleve2
+/var/partages;PARTAGES;eric
+/var/partages;PARTAGES;paul
+/var/partages;PARTAGES;daniel
+/var/partages/1NSI;PARTAGES;eleve1
+/var/partages/SNT;PARTAGES;eleve2
 ```
 
 Ce fichier est utilisé par un script `/usr/local/bin/montage-partages.sh` :
@@ -511,19 +511,21 @@ Ce fichier est utilisé par un script `/usr/local/bin/montage-partages.sh` :
 ```
 #!/bin/bash
 
-# Montage du dossier de partages
+# Montage des dossiers de partages
 
 FICHIER='/etc/partages/partages-bind'
 
 for ligne in `cat $FICHIER`
 do
 CHEMIN=`echo $ligne | awk -F";" '{ print $1 }'`
-LOGIN=`echo $ligne | awk -F";" '{ print $2 }'`
+LIEN=`echo $ligne | awk -F";" '{ print $2 }'`
+LOGIN=`echo $ligne | awk -F";" '{ print $3 }'`
 
 echo $CHEMIN
+echo $LIEN
 echo $LOGIN
 
-mount --bind $CHEMIN /home/$LOGIN/partages
+mount --bind $CHEMIN /home/$LOGIN/$LIEN
 done
 ```
 
